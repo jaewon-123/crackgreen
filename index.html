@@ -1,659 +1,311 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>크랙그린 | CRACK GREEN — 천안 말차 호두과자</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<style>
-  :root{
-    --bg:#FFFFFF;
-    --bg-alt:#FAF6EE;
-    --brown:#8B5A2B;
-    --brown-dark:#5C3A1B;
-    --brown-tint:#F1E4D3;
-    --green:#20372A;
-    --green-soft:#4F7A5B;
-    --pop:#E8B44C;
-    --text:#2B2118;
-    --text-soft:#7A6C5C;
-    --line:#E7DCC9;
-    --radius:2px;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인연스테이 - 당신의 일상에 다정하게 찾아오는 인연</title>
+    <style>
+        :root {
+            --primary-color: #FF4D6D;       /* 무신사/틴더 스타일의 힙한 핫핑크 레드 */
+            --primary-light: #FF85A1;      
+            --accent-color: #FF005C;       
+            --bg-warm: #FFF5F7;            /* 오늘의집 스타일의 화사하고 깨끗한 웜 핑크 */
+            --text-dark: #212529;          /* 네이버 표준 다크 그레이 */
+            --text-light: #495057;         
+            --muted: #868E96;
+            --white: #ffffff;
+            --border-color: #FFE3E8;
+        }
 
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            line-height: 1.6;
+            letter-spacing: -0.5px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23FFCCD5' fill-opacity='0.35' transform='scale(0.4) translate(30, 30)'/%3E%3C/svg%3E");
+        }
 
-  a{ color:inherit; text-decoration:none; }
-  ul{ list-style:none; }
-  img{ max-width:100%; display:block; }
+        /* 내비게이션 바 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background-color: rgba(255, 245, 247, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 100;
+        }
 
-  .label{
-    font-family:'Space Mono', 'Pretendard', monospace;
-    font-size:11px;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    font-weight:600;
-  }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--primary-color); }
+        .nav-links { list-style: none; display: flex; gap: 2rem; font-weight: 700; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); }
 
-  .wrap{ max-width:1140px; margin:0 auto; padding:0 40px; }
+        /* 히어로 디자인 (무신사/오늘의집 매거진 레이아웃) */
+        .hero { padding: 5rem 8% 3rem; text-align: center; max-width: 1100px; margin: 0 auto; }
+        .hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 1.5rem; line-height: 1.3; }
+        .hero h1 span { color: var(--primary-color); }
+        
+        /* 2534 한국인 감성 스냅숏 갤러리 */
+        .visual-gallery { display: flex; justify-content: center; gap: 1.2rem; margin: 3rem auto; flex-wrap: wrap; }
+        .visual-card { width: 230px; height: 300px; border-radius: 20px; overflow: hidden; border: 5px solid var(--white); box-shadow: 0 12px 24px rgba(255,77,109,0.15); position: relative; }
+        .visual-card img { width: 100%; height: 100%; object-fit: cover; }
+        .visual-card .overlay-tag { position: absolute; bottom: 15px; left: 15px; background: rgba(255,255,255,0.95); padding: 0.4rem 0.8rem; border-radius: 30px; font-size: 0.8rem; font-weight: 800; }
 
-  /* ===== TICKER ===== */
-  .ticker{
-    background:var(--brown);
-    color:#fff;
-    overflow:hidden;
-    white-space:nowrap;
-    padding:9px 0;
-    position:relative;
-  }
-  .ticker-track{
-    display:inline-flex;
-    animation:scroll-left 22s linear infinite;
-  }
-  .ticker-track span{
-    font-family:'Space Mono', monospace;
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:0.06em;
-    padding:0 22px;
-    display:inline-flex;
-    align-items:center;
-    gap:22px;
-  }
-  .ticker-track span::after{ content:'✦'; opacity:0.6; font-size:10px; }
-  @keyframes scroll-left{
-    from{ transform:translateX(0); }
-    to{ transform:translateX(-50%); }
-  }
+        /* 메인 그리드 레이아웃 (체류 시간 확보용 양옆 배치) */
+        .main-container { display: flex; max-width: 1200px; margin: 0 auto; padding: 0 8% 6rem; gap: 3rem; }
+        .left-content { flex: 1.2; display: flex; flex-direction: column; gap: 2.5rem; }
+        .right-content { flex: 1; position: sticky; top: 100px; height: fit-content; }
 
-  /* ===== HEADER ===== */
-  header{
-    position:sticky; top:0; z-index:100;
-    background:rgba(255,255,255,0.94);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-bar{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-  .logo{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-0.02em; }
-  .logo-mark{ width:26px; height:26px; flex-shrink:0; animation:spin-slow 9s linear infinite; }
-  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
-  .nav-links{ display:flex; gap:36px; font-size:14.5px; font-weight:600; color:var(--text-soft); }
-  .nav-links a{ transition:color .2s ease; }
-  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--brown-dark); }
-  .nav-links a:focus-visible{ outline:2px solid var(--brown); outline-offset:4px; }
-  .nav-cta{
-    background:var(--green); color:#fff; padding:10px 20px; font-size:13.5px;
-    font-weight:700; border-radius:var(--radius); transition:transform .2s ease, background .2s ease;
-    white-space:nowrap; transform:rotate(-1.5deg); display:inline-block;
-  }
-  .nav-cta:hover{ background:var(--brown-dark); transform:rotate(0deg); }
-  .menu-toggle{
-    display:none; background:none; border:none; cursor:pointer; padding:6px;
-    flex-direction:column; gap:5px;
-  }
-  .menu-toggle span{ width:22px; height:2px; background:var(--text); display:block; transition:.25s ease; }
-  .menu-toggle:focus-visible{ outline:2px solid var(--brown); outline-offset:4px; }
-  .mobile-panel{ display:none; flex-direction:column; padding:8px 0 20px; gap:4px; }
-  .mobile-panel.open{ display:flex; }
-  .mobile-panel a{ padding:12px 0; font-weight:600; font-size:15px; border-bottom:1px solid var(--line); color:var(--text); }
+        /* 블라인드 스타일의 실시간 토크 박스 */
+        .community-card { background: var(--white); border-radius: 20px; padding: 2rem; border: 1px solid var(--border-color); box-shadow: 0 8px 20px rgba(0,0,0,0.02); }
+        .card-header-badge { display: inline-block; background: #E9ECEF; color: #495057; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+        .blind-post { border-bottom: 1px solid #F1F3F5; padding-bottom: 1rem; margin-bottom: 1rem; }
+        .blind-post:last-child { border: none; margin: 0; padding: 0; }
+        .blind-title { font-weight: 700; margin-bottom: 0.3rem; font-size: 1.05rem; }
+        .blind-meta { font-size: 0.8rem; color: var(--muted); }
 
-  /* ===== HERO ===== */
-  .hero{
-    position:relative;
-    padding:110px 0 130px;
-    overflow:hidden;
-  }
-  .hero-bg{
-    position:absolute; inset:0; z-index:-1;
-    background:
-      linear-gradient(135deg, #fff 0%, #fff 46%, var(--green) 46%, var(--green) 100%);
-  }
-  .hero-bg::after{
-    content:'';
-    position:absolute; inset:0;
-    background-image: radial-gradient(circle, rgba(139,90,43,0.10) 1.5px, transparent 1.5px);
-    background-size:22px 22px;
-  }
-  .hero-inner{
-    display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    gap:20px;
-    align-items:center;
-  }
-  .hero-eyebrow{ color:var(--brown); margin-bottom:18px; display:inline-block; }
-  .hero h1{
-    font-size:68px; font-weight:800; line-height:1.08; letter-spacing:-0.035em; margin-bottom:24px;
-  }
-  .hero h1 .accent{
-    color:var(--brown);
-    position:relative;
-    display:inline-block;
-  }
-  .hero h1 .line2{ color:#fff; -webkit-text-stroke:2px var(--text); text-shadow:none; }
-  .hero p{ font-size:16.5px; color:var(--text-soft); max-width:400px; margin-bottom:32px; }
-  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+        /* 에브리타임/디시 스타일 연애 밸런스 게임 실시간 투표 */
+        .vote-box { background: #FFF; border-radius: 20px; padding: 2rem; border: 1px solid var(--border-color); }
+        .vote-option { background: var(--bg-warm); border: 1px solid var(--border-color); padding: 1rem; border-radius: 12px; margin-top: 0.8rem; cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; transition: 0.2s; }
+        .vote-option:hover { background: var(--primary-color); color: #FFF; }
 
-  .btn{
-    display:inline-flex; align-items:center; gap:8px; padding:16px 28px; font-size:14.5px;
-    font-weight:700; border-radius:var(--radius); transition:all .2s ease; cursor:pointer; border:1.5px solid transparent;
-  }
-  .btn-primary{ background:var(--brown); color:#fff; box-shadow:4px 4px 0 var(--text); }
-  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--text); }
-  .btn-outline{ border-color:var(--text); color:var(--text); background:#fff; }
-  .btn-outline:hover{ border-color:var(--brown); color:var(--brown-dark); transform:translate(-2px,-2px); }
+        /* 가상 스마트폰 시뮬레이터 */
+        .app-mockup { background-color: #1A1A1A; width: 100%; max-width: 380px; height: 640px; margin: 0 auto; border-radius: 44px; padding: 12px; border: 4px solid #2A2A2A; box-shadow: 0 30px 60px rgba(0,0,0,0.2); }
+        .app-screen { background-color: var(--white); width: 100%; height: 100%; border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; }
+        .screen-stage { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+        .screen-stage.active { display: flex; }
 
-  /* crack visual */
-  .crack-stage{ position:relative; aspect-ratio:1/1; max-width:400px; margin:0 auto; animation:float-y 4s ease-in-out infinite; }
-  @keyframes float-y{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
-  .shell{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
-  .half{ position:absolute; top:0; bottom:0; width:52%; display:flex; align-items:center; justify-content:center; transition:transform 1.1s cubic-bezier(.22,1,.36,1); }
-  .half-left{ left:0; clip-path:polygon(0 0,78% 0,64% 18%,80% 34%,58% 50%,82% 64%,60% 80%,74% 100%,0 100%); background:var(--brown); }
-  .half-right{ right:0; clip-path:polygon(22% 0,100% 0,100% 100%,26% 100%,40% 82%,18% 66%,42% 50%,20% 36%,36% 20%); background:var(--pop); }
-  .crack-stage.split .half-left{ transform:translateX(-16px) rotate(-2deg); }
-  .crack-stage.split .half-right{ transform:translateX(16px) rotate(2deg); }
-  .crumb{ position:absolute; border-radius:50%; background:#fff; opacity:0; transition:opacity .6s ease .4s; }
-  .crack-stage.split .crumb{ opacity:1; animation:crumb-drift 2.4s ease-in-out infinite; }
-  .c1{ width:10px; height:10px; top:44%; left:47%; }
-  .c2{ width:6px; height:6px; top:60%; left:52%; animation-delay:.3s !important; }
-  .c3{ width:8px; height:8px; top:36%; left:56%; animation-delay:.6s !important; }
-  @keyframes crumb-drift{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+        .circle-avatar { width: 130px; height: 130px; border-radius: 50%; overflow: hidden; border: 4px solid var(--primary-color); margin-bottom: 1.5rem; }
+        .circle-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .action-btn { background: var(--primary-color); color: var(--white); border: none; padding: 0.8rem 2.2rem; border-radius: 50px; font-weight: 700; cursor: pointer; margin-top: 1.5rem; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3); }
 
-  .stamp{
-    position:absolute;
-    background:var(--pop);
-    color:var(--text);
-    font-family:'Space Mono', monospace;
-    font-size:11px;
-    font-weight:700;
-    padding:10px 14px;
-    border-radius:50%;
-    width:76px; height:76px;
-    display:flex; align-items:center; justify-content:center;
-    text-align:center;
-    line-height:1.25;
-    border:2px dashed var(--text);
-    transform:rotate(-12deg);
-  }
-  .stamp-1{ top:-8px; right:6%; }
-  .stamp-2{ bottom:6%; left:-14px; transform:rotate(9deg); background:#fff; }
+        /* 카카오톡 스타일 채팅방 */
+        .chat-header { background-color: var(--bg-warm); width: 100%; padding: 1rem; font-weight: 800; border-bottom: 1px solid var(--border-color); color: var(--primary-color); display: flex; align-items: center; gap: 0.6rem; }
+        .chat-header img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .chat-messages { flex: 1; width: 100%; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; background: #F8F9FA; }
+        .msg { max-width: 80%; padding: 0.6rem 0.9rem; border-radius: 16px; font-size: 0.88rem; font-weight: 500; text-align: left; }
+        .msg.partner { background: var(--white); border: 1px solid #E9ECEF; align-self: flex-start; border-top-left-radius: 2px; }
+        .msg.me { background: var(--primary-color); color: var(--white); align-self: flex-end; border-top-right-radius: 2px; }
+        
+        .options-footer { width: 100%; padding: 0.8rem; background: var(--white); border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.5rem; }
+        .opt-btn { background: var(--bg-warm); border: 1px solid var(--border-color); padding: 0.6rem 0.8rem; border-radius: 12px; font-size: 0.82rem; font-weight: 700; text-align: left; cursor: pointer; transition: 0.2s; }
+        .opt-btn:hover { background: var(--primary-color); color: #FFF; }
 
-  /* ===== STATS BAND ===== */
-  .stats-band{ background:var(--text); color:#fff; padding:0; }
-  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); }
-  .stat-cell{
-    padding:44px 30px; text-align:center; border-left:1px solid rgba(255,255,255,0.12);
-  }
-  .stat-cell:first-child{ border-left:none; }
-  .stat-num{ font-size:44px; font-weight:800; letter-spacing:-0.02em; color:var(--pop); }
-  .stat-label{ font-size:12.5px; color:#B8AB98; margin-top:8px; }
+        /* 무한 확장형 해시태그 푸터 */
+        footer { background: #111418; color: #A8B2C1; padding: 4rem 8%; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 750px; list-style: none; }
+        .tag-cloud li { font-size: 0.8rem; background: #212529; color: #F8F9FA; padding: 0.4rem 0.9rem; border-radius: 50px; font-weight: 600; }
 
-  /* ===== SECTION SHARED ===== */
-  section{ padding:100px 0; }
-  .section-alt{ background:var(--bg-alt); }
-  .section-head{ margin-bottom:56px; max-width:620px; }
-  .section-head .label{ color:var(--brown); margin-bottom:14px; display:block; }
-  .section-head h2{ font-size:36px; font-weight:800; letter-spacing:-0.02em; line-height:1.28; }
-
-  .zigzag{
-    width:100%; height:16px;
-    background: linear-gradient(135deg, var(--brown-tint) 25%, transparent 25%) -8px 0,
-                linear-gradient(225deg, var(--brown-tint) 25%, transparent 25%) -8px 0;
-    background-size:16px 16px;
-    background-repeat:repeat-x;
-  }
-
-  /* ===== ABOUT ===== */
-  .about-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:start; }
-  .about-visual{
-    background:var(--green);
-    aspect-ratio:4/5;
-    position:relative;
-    display:flex; align-items:center; justify-content:center;
-    transform:rotate(-2deg);
-    box-shadow:8px 8px 0 var(--brown-tint);
-  }
-  .about-visual svg{ width:55%; }
-  .about-badge{
-    position:absolute; top:-18px; left:-18px;
-    background:#fff; border:2px solid var(--text); border-radius:50%;
-    width:88px; height:88px; display:flex; align-items:center; justify-content:center;
-    text-align:center; font-family:'Space Mono',monospace; font-size:10.5px; font-weight:700;
-    line-height:1.3; transform:rotate(8deg);
-  }
-  .about-body p{ font-size:16px; color:var(--text-soft); margin-bottom:18px; }
-  .about-body p strong{ color:var(--text); font-weight:700; }
-
-  /* ===== MENU ===== */
-  .menu-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
-  .menu-card{
-    background:var(--bg);
-    border:2px solid var(--text);
-    padding:32px;
-    transition:transform .25s ease, box-shadow .25s ease;
-    box-shadow:6px 6px 0 var(--brown-tint);
-  }
-  .menu-card:nth-child(odd){ transform:rotate(-1.2deg); }
-  .menu-card:nth-child(even){ transform:rotate(1.2deg); }
-  .menu-card:hover{ transform:rotate(0) translateY(-6px); box-shadow:6px 10px 0 var(--brown); }
-  .menu-icon-wrap{
-    width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    margin-bottom:20px;
-  }
-  .menu-icon-wrap svg{ width:60%; height:60%; }
-  .menu-tag{ display:inline-block; background:var(--brown-tint); color:var(--brown-dark); font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:14px; }
-  .menu-tag.new{ background:var(--pop); color:var(--text); }
-  .menu-card h3{ font-size:20px; font-weight:800; margin-bottom:8px; letter-spacing:-0.01em; }
-  .menu-card p{ font-size:14px; color:var(--text-soft); margin-bottom:18px; min-height:44px; }
-  .menu-price{ font-size:17px; font-weight:800; color:var(--brown-dark); }
-
-  /* ===== GALLERY (mosaic) ===== */
-  .gallery-grid{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    grid-auto-rows:130px;
-    gap:6px;
-  }
-  .gallery-item{ position:relative; overflow:hidden; cursor:pointer; border-radius:4px; }
-  .gallery-item::before{ content:''; position:absolute; inset:0; transition:transform .4s ease; }
-  .gallery-item:hover::before{ transform:scale(1.08); }
-  .g1{ grid-column:span 2; grid-row:span 2; }
-  .g1::before{ background:linear-gradient(135deg,#8B5A2B,#5C3A1B); }
-  .g2::before{ background:linear-gradient(135deg,#20372A,#4F7A5B); }
-  .g3::before{ background:linear-gradient(135deg,#F1E4D3,#8B5A2B); }
-  .g4{ grid-row:span 2; }
-  .g4::before{ background:linear-gradient(135deg,#4F7A5B,#20372A); }
-  .g5::before{ background:linear-gradient(135deg,#E8B44C,#8B5A2B); }
-  .g6::before{ background:linear-gradient(135deg,#20372A,#2B2118); }
-  .gallery-item span{
-    position:absolute; bottom:10px; left:10px; color:#fff; font-size:11px; font-weight:700;
-    font-family:'Space Mono', monospace; background:rgba(0,0,0,0.25); padding:3px 8px; border-radius:20px;
-  }
-
-  /* ===== VISIT ===== */
-  .visit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); border:1px solid var(--line); }
-  .visit-card{ background:var(--bg); padding:44px 40px; }
-  .visit-card h3{ font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--brown); font-weight:700; margin-bottom:16px; }
-  .visit-card .big{ font-size:22px; font-weight:800; margin-bottom:10px; letter-spacing:-0.01em; }
-  .visit-card p{ font-size:14.5px; color:var(--text-soft); margin-bottom:6px; }
-  .visit-map{ background:var(--green); display:flex; align-items:center; justify-content:center; min-height:220px; }
-  .visit-map svg{ width:110px; height:110px; opacity:0.55; animation:bounce-pin 2s ease-in-out infinite; }
-  @keyframes bounce-pin{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
-
-  /* ===== FOOTER ===== */
-  footer{ background:var(--text); color:#EFE7DA; padding:0 0 0; }
-  .footer-top{
-    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;
-    padding:64px 0 40px; border-bottom:1px solid rgba(255,255,255,0.12);
-  }
-  .footer-logo{ font-size:20px; font-weight:800; margin-bottom:12px; }
-  .footer-desc{ font-size:13.5px; color:#B8AB98; max-width:280px; }
-  .footer-links{ display:flex; gap:56px; }
-  .footer-col h4{ font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#B8AB98; margin-bottom:14px; font-weight:700; }
-  .footer-col a, .footer-col p{ display:block; font-size:14px; color:#EFE7DA; margin-bottom:9px; }
-  .footer-col a:hover{ color:var(--pop); }
-  .footer-bottom{
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
-    font-size:12.5px; color:#8A7D6B; padding:22px 0;
-  }
-
-  /* ===== SCROLL REVEAL ===== */
-  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-
-  @media (prefers-reduced-motion: reduce){
-    .reveal{ opacity:1; transform:none; transition:none; }
-    .half, .crack-stage, .logo-mark, .crumb, .visit-map svg, .ticker-track{ animation:none !important; transition:none !important; }
-    html{ scroll-behavior:auto; }
-  }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width:768px){
-    .wrap{ padding:0 22px; }
-    .nav-links, .nav-cta{ display:none; }
-    .menu-toggle{ display:flex; }
-
-    .hero{ padding:56px 0 64px; }
-    .hero-bg{ background:linear-gradient(160deg, #fff 0%, #fff 58%, var(--green) 58%, var(--green) 100%); }
-    .hero-inner{ grid-template-columns:1fr; gap:44px; }
-    .hero h1{ font-size:38px; }
-    .hero p{ max-width:100%; }
-    .crack-stage{ max-width:240px; }
-    .stamp{ width:60px; height:60px; font-size:9px; }
-
-    .stats-grid{ grid-template-columns:repeat(2,1fr); }
-    .stat-cell:nth-child(3){ border-left:none; }
-    .stat-cell{ padding:28px 16px; }
-    .stat-num{ font-size:32px; }
-
-    section{ padding:64px 0; }
-    .section-head h2{ font-size:26px; }
-
-    .about-grid{ grid-template-columns:1fr; gap:36px; }
-    .about-visual{ transform:rotate(0); box-shadow:none; }
-
-    .menu-grid{ grid-template-columns:1fr; }
-    .menu-card:nth-child(odd), .menu-card:nth-child(even){ transform:rotate(0); }
-
-    .gallery-grid{ grid-auto-rows:90px; }
-    .g1{ grid-column:span 2; grid-row:span 1; }
-    .g4{ grid-row:span 1; }
-
-    .visit-grid{ grid-template-columns:1fr; }
-    .visit-map{ grid-column:auto !important; }
-
-    .footer-top{ flex-direction:column; padding:48px 0 32px; }
-    .footer-links{ gap:36px; }
-  }
-</style>
+        @media (max-width: 992px) {
+            .main-container { flex-direction: column; }
+            .right-content { position: static; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="ticker">
-  <div class="ticker-track">
-    <span>CRACK GREEN</span><span>쪼개는 순간, 진해진다</span><span>천안 본점</span><span>진말차 호두과자</span>
-    <span>CRACK GREEN</span><span>쪼개는 순간, 진해진다</span><span>천안 본점</span><span>진말차 호두과자</span>
-  </div>
-</div>
+    <header>
+        <div class="logo">인연스테이</div>
+        <ul class="nav-links">
+            <li><a href="#">실시간 라운지</a></li>
+            <li><a href="#">가치관 테마</a></li>
+        </ul>
+    </header>
 
-<header>
-  <div class="wrap nav-bar">
-    <a href="#top" class="logo">
-      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 16C4 9.373 9.373 4 16 4V16H4Z" fill="#8B5A2B"/>
-        <path d="M16 4C22.627 4 28 9.373 28 16C28 22.627 22.627 28 16 28V16L16 4Z" fill="#20372A"/>
-      </svg>
-      크랙그린
-    </a>
-    <nav class="nav-links">
-      <a href="#about">브랜드</a>
-      <a href="#menu">메뉴</a>
-      <a href="#gallery">인증샷</a>
-      <a href="#visit">매장안내</a>
-    </nav>
-    <a href="#visit" class="nav-cta">매장 찾아가기</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="wrap mobile-panel" id="mobilePanel">
-    <a href="#about">브랜드</a>
-    <a href="#menu">메뉴</a>
-    <a href="#gallery">인증샷</a>
-    <a href="#visit">매장안내</a>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="wrap hero-inner">
-      <div>
-        <span class="label hero-eyebrow">CHEONAN · SINCE THE CRACK</span>
-        <h1>쪼개는 순간,<br><span class="accent">진해진다</span></h1>
-        <p>겉은 바삭한 호두과자, 속은 진한 우지 말차. 반으로 가르는 순간 드러나는 쌉싸름한 반전을 크랙그린이 만듭니다.</p>
-        <div class="hero-actions">
-          <a href="#menu" class="btn btn-primary">메뉴 보러가기</a>
-          <a href="#visit" class="btn btn-outline">매장 안내</a>
+    <section class="hero">
+        <h1>스마트폰 너머, 결이 닮은<br><span>진정성 있는 한국인 인연</span></h1>
+        <p>인연스테이는 뻔한 밀어내기식 앱이 아닙니다. 가치관, 취향, 그리고 일상 라이프스타일의 온도가 맞는 깊이 있는 소통의 장을 만듭니다.</p>
+        
+        <!-- 한국인 남녀 감성 스냅숏 추가 (무신사/2534 감성스냅) -->
+        <div class="visual-gallery">
+            <div class="visual-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="한국 여성 회원 샘플">
+                <div class="overlay-tag">지수 (26세, 마케터) ☕</div>
+            </div>
+            <div class="visual-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="한국 남성 회원 샘플">
+                <div class="overlay-tag">도현 (31세, 개발자) 🌿</div>
+            </div>
+            <div class="visual-card">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="한국 여성 회원 샘플">
+                <div class="overlay-tag">하은 (28세, 플로리스트) ✨</div>
+            </div>
         </div>
-      </div>
-      <div class="crack-stage" id="crackStage">
-        <div class="stamp stamp-1">30년<br>전통</div>
-        <div class="shell">
-          <div class="half half-left"></div>
-          <div class="half half-right"></div>
-          <div class="crumb c1"></div>
-          <div class="crumb c2"></div>
-          <div class="crumb c3"></div>
+    </section>
+
+    <!-- 메인 분석 및 시뮬레이션 양방향 그리드 영역 -->
+    <div class="main-container">
+        
+        <!-- 왼쪽 콘텐츠: 블라인드/에브리타임 스타일 정보 제공 존 -->
+        <div class="left-content">
+            
+            <!-- 블라인드 감성: 직장인 매칭 리얼 후기 (관심 유발용) -->
+            <div class="community-card">
+                <span class="card-header-badge">💬 대기업·전문직 익명 후기 스퀘어</span>
+                <div class="blind-post">
+                    <div class="blind-title">"앱 스와이프에 지쳐서 여기 가입했는데 매칭 퀄 대박임"</div>
+                    <p style="font-size: 0.9rem; color:var(--text-light); margin: 0.3rem 0;">매니저가 가치관 필터링 한 번 거쳐서 매칭해 주니까 첫 커피 타임 대화부터 티키타카가 너무 잘 맞았음... 다음 주 삼청동 데이트하기로 함.</p>
+                    <div class="blind-meta">익명인 (삼성전자) · 2분 전 · 🔥조회수 1,402</div>
+                </div>
+                <div class="blind-post">
+                    <div class="blind-title">"가벼운 만남 싫어하는 20대 후반 여성분들 강력 추천"</div>
+                    <p style="font-size: 0.9rem; color:var(--text-light); margin: 0.3rem 0;">인증 철저하고 진지하게 연애할 사람만 모여있는 분위기라 안심돼요. 대화방 UI도 취향 기반 선택지가 있어서 어색하지 않았음.</p>
+                    <div class="blind-meta">익명인 (네이버) · 12분 전 · 조회수 984</div>
+                </div>
+            </div>
+
+            <!-- 에타 감성: 연애 가치관 실시간 밸런스 게임 투표 (체류 시간 극대화) -->
+            <div class="vote-box">
+                <span class="card-header-badge" style="background:#FFF0F2; color:var(--primary-color);">📊 실시간 가치관 투표 피드</span>
+                <h3 style="font-size:1.2rem; margin-top:0.5rem;">내가 생각하는 가장 이상적인 첫 데이트는?</h3>
+                <div class="vote-option" onclick="castVote(this)">
+                    <span>1. 조용한 한옥 카페에서 차 마시며 깊은 대화</span>
+                    <span style="color:var(--primary-color);">68% 참여중</span>
+                </div>
+                <div class="vote-option" onclick="castVote(this)">
+                    <span>2. 아기자기한 핫플 소품샵 & 공방 원데이 클래스</span>
+                    <span style="color:var(--muted);">32% 참여중</span>
+                </div>
+            </div>
         </div>
-        <div class="stamp stamp-2">우지<br>말차</div>
-      </div>
+
+        <!-- 오른쪽 콘텐츠: 실시간 카카오톡 감성 매칭 시뮬레이터 -->
+        <div class="right-content">
+            <div class="app-mockup">
+                <div class="app-screen">
+                    
+                    <!-- STAGE 1: 매칭 매니저 서칭 프로필 -->
+                    <div id="stageFinder" class="screen-stage active">
+                        <div class="circle-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="남성 프로필">
+                        </div>
+                        <h3 style="font-weight: 900; font-size: 1.2rem;">내 연애 성향 탐색</h3>
+                        <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem;">2534 직장인 인증 풀에서 취향 매칭 중...</p>
+                        <button class="action-btn" id="btnFindMatch">1:1 가치관 매칭 받기</button>
+                    </div>
+
+                    <!-- STAGE 2: 매칭 성공 가로막기 -->
+                    <div id="stageSuccess" class="screen-stage">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">💌</div>
+                        <h3 style="color: var(--primary-color); font-weight: 900;">매칭 매니저 인증 완료</h3>
+                        <p style="font-size: 0.85rem; margin: 0.5rem 0 1rem;">성향 지수 94%가 일치하는<br><strong>'민우 (29세, 건축 설계사)'</strong> 님이 연결되었습니다.</p>
+                        <button class="action-btn" id="btnEnterChat" style="background:#212529;">카톡방 개설하기</button>
+                    </div>
+
+                    <!-- STAGE 3: 고도화된 선택형 대화 시뮬레이션 -->
+                    <div id="stageChat" class="screen-stage" style="padding:0;">
+                        <div class="chat-header">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="상대">
+                            <span>민우 (29, 건축 설계)</span>
+                        </div>
+                        <div class="chat-messages" id="chatBox">
+                            <div class="msg system">인연스테이 안심 매칭이 시작되었습니다.</div>
+                            <div class="msg partner">안녕하세요! 프로필 피드 보니까 주말에 성수동 쪽 조용한 빈티지 북카페 가는 거 좋아하신다고 들었어요! 맞으신가요?</div>
+                        </div>
+                        <div class="options-footer" id="optionsBox">
+                            <button class="opt-btn" onclick="progressChat(1, '네 맞아요! 시끄러운 핫플보다 고즈넉한 대화 공간을 좋아해요 😊')">1. 맞다고 공감하며 다정하게 답변하기</button>
+                            <button class="opt-btn" onclick="progressChat(2, '최근에는 을지로나 서촌 쪽 갤러리 투어에도 관심이 생겼어요!')">2. 새로운 취향 영역 공유하며 대화 이끌기</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </div>
-  </div>
 
-  <!-- STATS -->
-  <div class="stats-band">
-    <div class="wrap stats-grid">
-      <div class="stat-cell">
-        <div class="stat-num" data-count="30">0</div>
-        <div class="stat-label">년 전통 제법</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num" data-count="4">0</div>
-        <div class="stat-label">가지 시그니처 맛</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num" data-count="15">0</div>
-        <div class="stat-label">초 만에 갈라지는 겉바삭</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num" data-count="100">0</div>
-        <div class="stat-label">% 우지 말차 앙금</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="label">ABOUT CRACK GREEN</span>
-        <h2>천안 30년 전통의 틀을 깨고,<br>진한 말차로 다시 채웠습니다.</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-visual reveal">
-          <div class="about-badge">쪼개야<br>진짜다</div>
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="42" fill="#F1E4D3"/>
-            <path d="M50 8C27 8 8 27 8 50h42V8Z" fill="#8B5A2B"/>
-            <path d="M50 92C73 92 92 73 92 50H50v42Z" fill="#E8B44C"/>
-          </svg>
+    <!-- 한국 유명 사이트(네이버/인스타 등) 해시태그 기반 메가 푸터 -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="color: #FFF; margin-bottom: 0.5rem;">INYEON STAY</div>
+                <p style="font-size: 0.8rem; color: #6C757D;">안전 인증 기반 밀레니얼·Z세대 프리미엄 소셜 데이팅 서비스</p>
+            </div>
+            <div>
+                <h4 style="color:#FFF; font-size:0.9rem; margin-bottom:1rem;">인기 급상승 태그 키워드</h4>
+                <ul class="tag-cloud">
+                    <li>#천안호두과자</li><li>#디저트투어</li><li>#앙버터호두과자</li><li>#디저트선물</li><li>#할매니얼</li>
+                    <li>#천안핫플</li><li>#천안카페</li><li>#천안데이트</li><li>#카페투어</li><li>#천안가볼만한곳</li>
+                    <li>#인연스테이</li><li>#직장인소개팅</li><li>#결정사추천</li><li>#가치관매칭</li><li>#소개팅어플후기</li>
+                    <li>#블라인드인증</li><li>#에브리타임소개팅</li><li>#성수동카페</li><li>#삼청동데이트</li><li>#MBTI연애</li>
+                </ul>
+            </div>
         </div>
-        <div class="about-body reveal">
-          <p><strong>크랙그린은 오래된 간식을 지금의 감각으로 다시 굽습니다.</strong> 천안 호두과자의 바삭한 겉면은 그대로 두고, 속을 채우는 앙금만 진한 우지 말차로 바꿨습니다.</p>
-          <p>한 입 베어 물면 갈라지는 겉면 사이로 쌉싸름한 말차 크림이 흘러나옵니다. 달콤함 뒤에 남는 쓴맛의 여운, 그게 크랙그린이 추구하는 반전입니다.</p>
-          <p>소반 위의 옛날 간식이 아니라, 카페 테이블 위에 올려도 어울리는 디저트. 그것이 크랙그린이 그리는 호두과자의 다음 모습입니다.</p>
+        <div class="footer-bottom" style="margin-top:2rem; text-align:center; font-size:0.75rem; color:#495057;">
+            <p>© 2026 인연스테이 주식회사. All rights reserved.</p>
         </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <div class="zigzag"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const stageFinder = document.getElementById('stageFinder');
+            const stageSuccess = document.getElementById('stageSuccess');
+            const stageChat = document.getElementById('stageChat');
+            
+            document.getElementById('btnFindMatch').addEventListener('click', function() {
+                this.innerText = "가치관 데이터 분석 중...";
+                setTimeout(() => {
+                    stageFinder.classList.remove('active');
+                    stageSuccess.classList.add('active');
+                }, 1200);
+            });
 
-  <!-- MENU -->
-  <section class="section-alt" id="menu">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="label">MENU</span>
-        <h2>크랙그린의 4가지 맛</h2>
-      </div>
-      <div class="menu-grid reveal">
-        <div class="menu-card">
-          <div class="menu-icon-wrap" style="background:var(--brown-tint)">
-            <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#20372A"/><path d="M22 4C12 4 4 12 4 22h18V4Z" fill="#8B5A2B"/></svg>
-          </div>
-          <span class="menu-tag new">BEST</span>
-          <h3>진말차 호두과자</h3>
-          <p>교토산 우지 말차 크림치즈 앙금, 쌉싸름함이 진하게 남는 시그니처</p>
-          <div class="menu-price">8,900원 · 10입</div>
-        </div>
-        <div class="menu-card">
-          <div class="menu-icon-wrap" style="background:var(--brown-tint)">
-            <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#8B5A2B"/></svg>
-          </div>
-          <span class="menu-tag">CLASSIC</span>
-          <h3>오리지널 호두과자</h3>
-          <p>30년 전통 그대로, 국산 팥앙금과 호두가 들어간 담백한 기본 맛</p>
-          <div class="menu-price">7,500원 · 10입</div>
-        </div>
-        <div class="menu-card">
-          <div class="menu-icon-wrap" style="background:var(--brown-tint)">
-            <svg viewBox="0 0 44 44" fill="none"><rect x="4" y="4" width="36" height="36" rx="8" fill="#4F7A5B"/></svg>
-          </div>
-          <span class="menu-tag">SWEET & SALTY</span>
-          <h3>말차 앙버터 호두과자</h3>
-          <p>말차 앙금 사이 짭짤한 버터 한 조각, 단짠의 균형을 살린 조합</p>
-          <div class="menu-price">9,900원 · 10입</div>
-        </div>
-        <div class="menu-card">
-          <div class="menu-icon-wrap" style="background:var(--brown-tint)">
-            <svg viewBox="0 0 44 44" fill="none"><path d="M22 4 40 22 22 40 4 22Z" fill="#5C3A1B"/></svg>
-          </div>
-          <span class="menu-tag">GIFT</span>
-          <h3>크랙그린 선물세트</h3>
-          <p>네 가지 맛을 한 상자에, 딥그린 패키지로 포장한 선물용 구성</p>
-          <div class="menu-price">28,000원 · 40입</div>
-        </div>
-      </div>
-    </div>
-  </section>
+            document.getElementById('btnEnterChat').addEventListener('click', function() {
+                stageSuccess.classList.remove('active');
+                stageChat.classList.add('active');
+            });
+        });
 
-  <!-- GALLERY -->
-  <section id="gallery">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="label">#크랙그린 인증샷</span>
-        <h2>쪼개는 순간을 공유해주세요</h2>
-      </div>
-      <div class="gallery-grid reveal">
-        <div class="gallery-item g1"><span>CRACK GREEN</span></div>
-        <div class="gallery-item g2"><span>MATCHA</span></div>
-        <div class="gallery-item g3"><span>NUTTY</span></div>
-        <div class="gallery-item g4"><span>천안본점</span></div>
-        <div class="gallery-item g5"><span>선물세트</span></div>
-        <div class="gallery-item g6"><span>ASMR</span></div>
-      </div>
-    </div>
-  </section>
+        // 투표 인터랙션 피드백
+        function castVote(element) {
+            alert('투표해 주셔서 감사합니다! 당신의 취향 가치관이 회원 원풀 데이터에 실시간으로 반영되었습니다.');
+            element.style.background = "#FF4D6D";
+            element.style.color = "#FFF";
+        }
 
-  <!-- VISIT -->
-  <section class="section-alt" id="visit">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="label">VISIT</span>
-        <h2>매장 안내</h2>
-      </div>
-      <div class="visit-grid reveal">
-        <div class="visit-card">
-          <h3>Location</h3>
-          <p class="big">크랙그린 천안 본점</p>
-          <p>충남 천안시 동남구 만남로 43</p>
-          <p>1호선 천안역 3번 출구 도보 5분</p>
-        </div>
-        <div class="visit-card">
-          <h3>Hours</h3>
-          <p class="big">매일 10:00 – 21:00</p>
-          <p>명절 당일 휴무</p>
-          <p>주문 문의 041-000-0000</p>
-        </div>
-        <div class="visit-map" style="grid-column: span 2;">
-          <svg viewBox="0 0 100 100" fill="none">
-            <path d="M50 10C30 10 15 25 15 45C15 70 50 90 50 90C50 90 85 70 85 45C85 25 70 10 50 10Z" stroke="#fff" stroke-width="2"/>
-            <circle cx="50" cy="45" r="12" fill="#fff"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
+        // 연속 다단계 대화 제어 시스템
+        const chatBox = document.getElementById('chatBox');
+        const optionsBox = document.getElementById('optionsBox');
 
-</main>
+        function progressChat(step, text) {
+            // 유저 말풍선 추가
+            const myMsg = document.createElement('div');
+            myMsg.className = 'msg me';
+            myMsg.innerText = text;
+            chatBox.appendChild(myMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            optionsBox.innerHTML = '';
 
-<footer>
-  <div class="wrap footer-top">
-    <div>
-      <div class="footer-logo">크랙그린</div>
-      <p class="footer-desc">천안 전통 호두과자를 진한 말차로 다시 구운 디저트 브랜드, CRACK GREEN.</p>
-    </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Shop</h4>
-        <a href="#menu">전체 메뉴</a>
-        <a href="#visit">매장 안내</a>
-        <a href="#">온라인 주문</a>
-      </div>
-      <div class="footer-col">
-        <h4>Follow</h4>
-        <a href="#">Instagram</a>
-        <a href="#">TikTok</a>
-        <a href="#">카카오톡 채널</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p>041-000-0000</p>
-        <p>hello@crackgreen.kr</p>
-      </div>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© 2026 CRACK GREEN. All rights reserved.</span>
-    <span>충남 천안시 동남구 만남로 43</span>
-  </div>
-</footer>
+            // 상대방 유기적 타이핑 및 응답 처리
+            setTimeout(() => {
+                const partnerMsg = document.createElement('div');
+                partnerMsg.className = 'msg partner';
 
-<script>
-  const toggle = document.getElementById('menuToggle');
-  const panel = document.getElementById('mobilePanel');
-  toggle.addEventListener('click', () => {
-    const isOpen = panel.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', isOpen);
-  });
-  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    panel.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
-
-  const stage = document.getElementById('crackStage');
-  window.addEventListener('load', () => {
-    setTimeout(() => stage.classList.add('split'), 400);
-  });
-
-  // 카운트업 애니메이션
-  function animateCount(el){
-    const target = parseInt(el.dataset.count, 10);
-    const dur = 1200;
-    const start = performance.now();
-    function tick(now){
-      const p = Math.min((now - start) / dur, 1);
-      el.textContent = Math.floor(p * target);
-      if (p < 1) requestAnimationFrame(tick);
-      else el.textContent = target;
-    }
-    requestAnimationFrame(tick);
-  }
-
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  reveals.forEach(el => io.observe(el));
-
-  const statIo = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCount(entry.target);
-        statIo.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.stat-num').forEach(el => statIo.observe(el));
-</script>
-
+                if (step === 1) {
+                    partnerMsg.innerText = "와 잘 통하네요! 저도 마침 주말에 서촌 쪽에 조용한 전통 한옥 북카페 가보려고 리스트업 해놨는데, 이번 주 토요일 오후에 같이 가보실래요?";
+                    chatBox.appendChild(partnerMsg);
+                    optionsBox.innerHTML = `
+                        <button class="opt-btn" onclick="progressChat(3, '좋아요! 마침 토요일 비어있는데 서촌에서 뵈어요 😊')">1. 주말 약속 수락하기</button>
+                        <button class="opt-btn" onclick="progressChat(4, '우선 평일에 가볍게 회사 근처에서 커피 한잔하며 얘기 나눠요!')">2. 가벼운 평일 티타임 제안하기</button>
+                    `;
+                } else if (step === 2) {
+                    partnerMsg.innerText = "갤러리 투어라니 생각만 해도 영감이 가득 차네요! 최근 서촌에서 열리는 아날로그 기획 전시회 티켓이 마침 두 장 있는데, 시간 괜찮으시면 함께 관람하실래요?";
+                    chatBox.appendChild(partnerMsg);
+                    optionsBox.innerHTML = `
+                        <button class="opt-btn" onclick="progressChat(5, '전시회 너무 가고 싶었어요! 같이 가요!')">1. 전시 데이트 동의하기</button>
+                    `;
+                } else {
+                    partnerMsg.innerText = "매칭이 확정되었습니다! 매칭 매니저가 연락처 교환 및 첫 만남 조율을 위해 안내 메시지를 전송해 드립니다. 다정하게 머무는 인연이 되기를 바랍니다. 💌";
+                    chatBox.appendChild(partnerMsg);
+                }
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+        }
+    </script>
 </body>
 </html>
